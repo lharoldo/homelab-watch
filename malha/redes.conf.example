@@ -1,0 +1,8 @@
+# redes.conf — MAPA ÚNICO da malha. Rede nova em qualquer lado entra AQUI primeiro;
+# o verifica-malha.sh acusa todo ponto que ainda não a conhece. Roteamento puro, sem NAT.
+# O PRIMEIRO lado é o principal: rota que o envolve sai como P2, as demais como P3.
+#
+# lado | redes (separadas por espaço) | alvo sempre ligado (para o teste de caminho)
+casa|192.168.1.0/24 192.168.20.0/24 10.99.0.0/24|192.168.1.10
+sitio|192.168.30.0/24|192.168.30.1
+escritorio|192.168.40.0/24|192.168.40.1

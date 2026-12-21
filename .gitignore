@@ -1,0 +1,10 @@
+# segredos e estado local
+.env
+*.env
+!.env.example
+*.state
+*.log
+__pycache__/
+*.pyc
+# mapas reais da malha (os *.example vão para o git)
+malha/*.conf

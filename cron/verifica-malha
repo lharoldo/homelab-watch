@@ -1,0 +1,1 @@
+*/30 * * * * root /opt/homelab-watch/malha/verifica-malha.sh >/dev/null 2>&1

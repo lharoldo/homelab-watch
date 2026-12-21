@@ -1,0 +1,6 @@
+# caminhos.conf — CAMADA 2 (caminho real): de onde pingar, com qual ORIGEM, para quais lados.
+# A origem tem que ser um IP da LAN de quem testa: o IP do túnel "mentiria" (prova só meio caminho).
+# de | acesso ssh | ip de origem | lados de destino
+casa|root@192.168.1.1|192.168.1.1|sitio escritorio
+sitio|root@10.99.0.2|192.168.30.1|casa escritorio
+escritorio|root@10.99.0.3|192.168.40.1|casa sitio

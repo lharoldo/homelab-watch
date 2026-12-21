@@ -1,0 +1,10 @@
+# pontos.conf — CAMADA 1 (configuração): cada ponto da malha e as redes que ele TEM que conhecer.
+# ponto | acesso ssh (chave, sem senha) | comando que imprime as redes conhecidas | lados exigidos
+#
+# Em WireGuard o allowed-ips é ROTA e FILTRO DE ORIGEM ao mesmo tempo: rede faltando em
+# qualquer ponto do caminho = a ida passa e a volta morre, sem erro nenhum.
+roteador-casa wg0→sitio|root@192.168.1.1|wg show wg0 allowed-ips | grep '^PEER_SITIO_PUBKEY_PREFIXO' | cut -f2|sitio
+roteador-casa wg0→escritorio|root@192.168.1.1|wg show wg0 allowed-ips | grep '^PEER_ESCRITORIO_PUBKEY_PREFIXO' | cut -f2|escritorio
+roteador-sitio wg|root@10.99.0.2|wg show wg0 allowed-ips | cut -f2|casa escritorio
+roteador-escritorio wg|root@10.99.0.3|wg show wg0 allowed-ips | cut -f2|casa sitio
+servidor-escritorio rotas|admin@192.168.40.10|ip route | awk '/via 192.168.40.1/ {print $1}'|casa sitio

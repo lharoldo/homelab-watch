@@ -1,0 +1,1 @@
+*/15 * * * * root /opt/homelab-watch/ci-pull.sh >/dev/null 2>&1

@@ -1,0 +1,1 @@
+*/10 * * * * root /usr/local/bin/homelab-watch.sh --live >/dev/null 2>&1
